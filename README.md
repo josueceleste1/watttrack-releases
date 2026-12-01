@@ -9,10 +9,21 @@ Gratuito · Windows 10 ou 11 (64 bits) · cerca de 60 MB · sem cadastro
 ## Como instalar
 
 1. **Abra o arquivo baixado** (`WattTrack-Setup.exe`).
-2. Se aparecer **"O Windows protegeu o computador"**, clique em **Mais informações** e depois em **Executar assim mesmo**. O aviso aparece porque o instalador ainda não tem assinatura digital.
+2. Se aparecer **"O Windows protegeu o computador"**, clique em **Mais informações** e depois em **Executar assim mesmo** ([veja como](#aviso-do-windows-na-instalação)).
 3. Clique em **Sim** quando o Windows pedir permissão, mantenha as opções recomendadas e clique em **Instalar**.
 
 Pronto. O WattTrack abre ao final e fica no canto da barra de tarefas, ao lado do relógio, acompanhando o consumo.
+
+### Aviso do Windows na instalação
+
+Ao abrir o instalador, o Windows pode mostrar uma tela azul dizendo **"O Windows protegeu o computador"**. É normal: o aviso aparece para programas de desenvolvedores independentes que ainda não têm uma assinatura digital paga, e não significa que o arquivo tenha vírus.
+
+![Clique em "Mais informações" e depois em "Executar assim mesmo"](images/smartscreen.png)
+
+1. Clique em **Mais informações**.
+2. Confira se o aplicativo é **WattTrack-Setup.exe** e clique em **Executar assim mesmo**.
+
+Se o navegador avisar que o arquivo "não é baixado com frequência", clique em **⋯ → Manter** (e, se pedir, em **Manter mesmo assim**). Quer conferir o arquivo antes de instalar? Abra **Verificar a integridade do download**, no fim da página.
 
 **No primeiro uso**, confirme sua distribuidora na tela inicial. Cliente Celesc (SC)? A tarifa é atualizada sozinha. Outros estados: informe o preço do kWh da sua conta em **Ajustes → Energia**.
 
