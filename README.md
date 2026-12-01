@@ -39,6 +39,16 @@ O WattTrack avisa quando existe uma versão nova. Baixe e instale por cima da at
 
 **Como desinstalar?** Em **Configurações do Windows → Aplicativos → Aplicativos instalados → WattTrack → Desinstalar**. Seu histórico continua em `%LOCALAPPDATA%\WattTrack`, caso queira reinstalar depois.
 
+## Suporte
+
+Encontrou um problema, um valor estranho ou tem uma sugestão?
+
+O jeito mais fácil é pelo próprio app: **Ajustes → Sobre → Fale com o suporte** (ou o ícone **?** na barra lateral). Escreva a mensagem e clique em **Enviar mensagem**. O diagnóstico técnico é opcional e não inclui seu histórico de consumo, nome de usuário nem nome do computador.
+
+Não consegue abrir o app? Use o [formulário de suporte](https://docs.google.com/forms/d/e/1FAIpQLSezc-WxQQeUIYbAmu6GOp-hI3YZSsn9mEPTaebRDCK4FXiX5g/viewform).
+
+Respondemos pelo e-mail que você informar, se quiser retorno.
+
 <details>
 <summary>Verificar a integridade do download (opcional)</summary>
 
