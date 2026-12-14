@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WattTrack — quanto o seu PC custa na conta de luz</title>
+<meta name="claude:search" content="Página de download do WattTrack, um app gratuito para Windows que mostra em reais quanto o computador acrescenta à conta de luz. Abre com uma fatura de energia que separa a parte do PC e mostra a tela do app em tema escuro. Tem passos de instalação, perguntas frequentes e botão de download. Fundo bege-papel, preto e verde-limão.">
+<meta name="description" content="O WattTrack mostra em reais quanto o seu computador acrescenta à conta de luz, com a tarifa da sua distribuidora. Gratuito para Windows 10 e 11.">
+<link rel="icon" href="favicon.png">
+<style>
+:root{color-scheme:light dark;
+--paper:light-dark(#EAECDF,#101211);--sheet:light-dark(#F6F7F2,#1A1E1B);--ink:light-dark(#171B14,#EFF3F0);--muted:light-dark(#5C6355,#929D95);
+--line:light-dark(#CFD3C2,#2C322D);--deep:#0F110D;--lime:#C6EF4E;--olive:light-dark(#3D5C19,#C6EF4E)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.num{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2{margin:0;line-height:1.05;letter-spacing:-.02em;font-weight:700}
+h3{margin:0;font-size:19px;line-height:1.25;font-weight:600}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:8px;background:var(--deep);color:#fff;text-decoration:none;font-weight:600;font-size:17px;border:1px solid var(--deep);transition:background .15s}
+.btn:hover{background:#262B21}
+.btn svg{flex:none}
+.btn.lime{background:var(--lime);color:var(--deep);border-color:var(--lime)}
+.btn.lime:hover{background:#D5F57A}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--olive);outline-offset:3px}
+.small{font-size:14px;color:var(--muted)}
+
+/* header */
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;text-decoration:none}
+.brand img{width:36px;height:36px;border-radius:9px}
+nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+nav a.l{color:var(--muted);text-decoration:none;font-size:15px;padding:10px 12px;border-radius:8px}
+nav a.l:hover{color:var(--ink);background:var(--sheet)}
+nav .btn{min-height:42px;font-size:15px;padding:0 16px;margin-left:6px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center;padding-block:clamp(28px,5vw,64px) clamp(48px,7vw,96px)}
+.hero h1{font-size:clamp(38px,4.8vw,60px)}
+.hero .lead{margin-top:22px;font-size:clamp(18px,1.6vw,20px);color:var(--muted);max-width:34em}
+.cta{margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.cta .small{line-height:1.4}
+
+/* the bill */
+.bill{position:relative;background:#FBFBF7;color:#171B14;padding:30px clamp(20px,3vw,32px) 26px;box-shadow:0 1px 0 #D8DCCB,0 24px 48px -20px rgba(23,27,20,.35);transform:rotate(1.2deg);
+  --cut:radial-gradient(circle at 8px 0,transparent 6px,#FBFBF7 6.5px);
+  -webkit-mask:linear-gradient(#000 0 0) center/100% calc(100% - 16px) no-repeat,radial-gradient(circle 6px at 8px 8px,transparent 5.5px,#000 6px) top/16px 8px repeat-x,radial-gradient(circle 6px at 8px 0,transparent 5.5px,#000 6px) bottom/16px 8px repeat-x;
+          mask:linear-gradient(#000 0 0) center/100% calc(100% - 16px) no-repeat,radial-gradient(circle 6px at 8px 8px,transparent 5.5px,#000 6px) top/16px 8px repeat-x,radial-gradient(circle 6px at 8px 0,transparent 5.5px,#000 6px) bottom/16px 8px repeat-x}
+.bill .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px dashed #B9BEAB}
+.bill .top b{font-size:17px}
+.bill .top span{font-size:14px;color:#5C6355}
+.row{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid #E3E6DA;font-size:16px}
+.row span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.row.total{font-weight:700;border-bottom:0;padding-top:14px}
+.pc{margin:12px -10px 0;background:var(--lime);border-radius:10px;padding:16px 14px 14px}
+.pc .h{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600;font-size:15px}
+.pc .h img{width:22px;height:22px;border-radius:6px}
+.pc .h span{display:flex;align-items:center;gap:8px}
+.pc .v{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:6px}
+.pc .v .num{font-size:clamp(34px,4vw,44px);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.pc .v small{font-size:15px}
+.share{margin-top:14px}
+.share .bar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:#D9DDCB}
+.share .bar i{display:block;background:var(--lime);border-right:2px solid #FBFBF7}
+.share .bar i:first-child{background:#171B14}
+.share .k{display:flex;justify-content:space-between;margin-top:8px;font-size:14px;color:#5C6355}
+.bill .note{margin-top:14px;font-size:13px;color:#6B7264}
+
+/* app band */
+.app{background:var(--deep);color:#EFF3F0;padding-block:clamp(56px,7vw,96px)}
+.app .head{display:flex;justify-content:space-between;align-items:end;gap:24px 48px;flex-wrap:wrap}
+.app h2{font-size:clamp(32px,4vw,48px);max-width:15em}
+.app .head p{color:#A4AE9F;max-width:30em}
+.win{margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:76px minmax(0,1fr);background:#101211;border:1px solid #2A302B;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px -30px #000}
+.rail{background:#0B0C0A;display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px}
+.rail .logo{color:var(--lime);margin-bottom:14px}
+.rail b{display:flex;flex-direction:column;align-items:center;gap:4px;width:60px;padding:9px 0;border-radius:12px;font-size:11px;font-weight:400;color:#8E978A}
+.rail b.on{background:var(--lime);color:#12160F}
+.main{padding:clamp(16px,2.4vw,28px)}
+.main .t{display:flex;justify-content:space-between;align-items:start;gap:16px;flex-wrap:wrap}
+.main .t h3{font-size:24px}
+.main .t p{font-size:13px;color:#929D95;margin-top:2px}
+.main .t span{font-size:14px;border:1px solid #2C322D;border-radius:7px;padding:7px 14px;background:#1A1E1B}
+.cards{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;margin-top:20px}
+.c{border-radius:12px;padding:clamp(16px,2vw,22px);border:1px solid #2C322D;background:#1A1E1B}
+.c.big{background:var(--lime);border-color:var(--lime);color:#12160F;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.c .lab{font-size:14px;font-weight:600}
+.c.big .num{font-size:clamp(40px,6vw,64px);font-weight:700;line-height:1;letter-spacing:-.02em}
+.c .foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}
+.c.pw .lab{color:#929D95;font-weight:400;display:flex;gap:8px;align-items:center}
+.c.pw .num{font-size:clamp(30px,3.4vw,40px);font-weight:600;margin-top:10px}
+.c.pw svg.sp{display:block;width:100%;height:46px;margin-top:6px}
+.c.pw .foot{color:#929D95;margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px}
+.stats div{padding:4px 16px;border-left:1px solid #2C322D}
+.stats div:first-child{border-left:0;padding-left:0}
+.stats small{display:block;font-size:13px;color:#929D95}
+.stats .num{font-size:clamp(18px,2vw,24px);font-weight:600;margin-top:4px;white-space:nowrap}
+.chart{margin-top:18px;border:1px solid #2C322D;border-radius:12px;padding:18px 18px 12px;background:#161917}
+.chart .ct{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+.chart .ct span{color:#929D95;font-size:13px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:120px;margin-top:14px;border-bottom:1px solid #2C322D}
+.bars i{flex:1;background:var(--lime);border-radius:2px 2px 0 0;opacity:.9}
+.bars i.off{background:#2C322D}
+.app .cap{margin-top:14px;font-size:13px;color:#7D877E}
+
+/* what it does */
+.does{padding-block:clamp(56px,7vw,104px)}
+.does h2,.inst h2,.faq h2{font-size:clamp(32px,4vw,48px);max-width:16em}
+.ledger{margin-top:clamp(28px,4vw,44px);border-top:2px solid var(--ink)}
+.ledger div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px 40px;padding:22px 0;border-bottom:1px solid var(--line)}
+.ledger p{color:var(--muted);max-width:40em}
+.ledger strong{color:var(--ink);font-weight:600}
+.honest{margin-top:28px;display:flex;gap:14px;align-items:flex-start;max-width:52em;color:var(--muted)}
+.honest svg{flex:none;margin-top:3px;color:var(--olive)}
+
+/* install */
+.inst{background:var(--sheet);padding-block:clamp(56px,7vw,104px);border-block:1px solid var(--line)}
+.steps{list-style:none;padding:0;margin:clamp(28px,4vw,44px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 14px}
+.steps li>b{grid-row:span 2;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:17px}
+.steps p{color:var(--muted);font-size:16px}
+.ss{margin-top:clamp(32px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px 40px;align-items:center}
+.ss img{border-radius:10px;border:1px solid var(--line)}
+.ss h3{font-size:22px}
+.ss p{margin-top:10px;color:var(--muted)}
+.ss .btn{margin-top:22px}
+
+/* faq */
+.faq{padding-block:clamp(56px,7vw,104px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 56px}
+.qs{border-top:2px solid var(--ink)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-size:19px;font-weight:600;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:12px;height:12px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s}
+details[open] summary::after{transform:rotate(225deg)}
+details p{padding:0 0 22px;color:var(--muted);max-width:42em}
+code{font-family:Consolas,ui-monospace,monospace;font-size:.92em;overflow-wrap:anywhere}
+
+/* end */
+.end{background:var(--lime);color:#12160F;padding-block:clamp(56px,7vw,96px)}
+.end .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px 56px;align-items:end}
+.end h2{font-size:clamp(36px,5vw,60px)}
+.end p{margin-top:16px;max-width:32em;color:#2A3120}
+.end .btn{background:#12160F;border-color:#12160F;color:#fff}
+.end .side{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.end .side small{font-size:14px;color:#2A3120}
+.end a.u{font-weight:600}
+footer{background:var(--deep);color:#929D95;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding-block:26px}
+footer a{color:#D4DACB}
+
+@media(max-width:900px){
+ .hero,.ss,.faq,.end .wrap{grid-template-columns:minmax(0,1fr)}
+ .bill{transform:none;max-width:520px}
+ .steps{grid-template-columns:minmax(0,1fr)}
+ .ledger div{grid-template-columns:minmax(0,1fr)}
+ nav a.l{display:none}
+}
+@media(max-width:640px){
+ .win{grid-template-columns:minmax(0,1fr)}
+ .rail{display:none}
+ .cards{grid-template-columns:minmax(0,1fr)}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}
+ .stats div:nth-child(3){border-left:0;padding-left:0}
+ .bars{gap:2px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header>
+  <a class="brand" href="#topo"><img src="logo.png" alt="" width="36" height="36">WattTrack</a>
+  <nav aria-label="Principal">
+    <a class="l" href="#app">O app</a>
+    <a class="l" href="#instalar">Instalar</a>
+    <a class="l" href="#perguntas">Perguntas</a>
+    <a class="btn" href="https://github.com/josueceleste1/watttrack-releases/releases/latest/download/WattTrack-Setup.exe">Baixar grátis</a>
+  </nav>
+</header>
+
+<section class="hero" id="topo">
+  <div>
+    <h1>Na conta de luz, o seu PC não vem separado. O WattTrack separa.</h1>
+    <p class="lead">Ele acompanha o consumo do computador pelos sensores e mostra quanto isso dá em reais, com a tarifa da sua distribuidora. Fica ao lado do relógio do Windows.</p>
+    <div class="cta">
+      <a class="btn lime" href="https://github.com/josueceleste1/watttrack-releases/releases/latest/download/WattTrack-Setup.exe">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+        Baixar para Windows</a>
+      <span class="small">Grátis, sem cadastro<br>Windows 10 e 11 · cerca de 60 MB · versão 1.3.2</span>
+    </div>
+  </div>
+
+  <div class="bill" role="img" aria-label="Exemplo de fatura de energia de 312 kWh e R$ 287,45, em que o PC responde por 106,80 kWh, R$ 98,40, cerca de 34% da conta">
+    <div class="top"><b>Fatura de energia</b><span>Dezembro · exemplo</span></div>
+    <div class="row"><span>Consumo do mês</span><span>312 kWh</span></div>
+    <div class="row"><span>Tarifa com impostos</span><span>R$ 0,9213/kWh</span></div>
+    <div class="row total"><span>Total a pagar</span><span>R$ 287,45</span></div>
+    <div class="pc">
+      <div class="h"><span><img src="logo.png" alt="">Desse total, o seu PC</span><span>106,80 kWh</span></div>
+      <div class="v"><span class="num">R$ 98,40</span><small>cerca de 34% da conta</small></div>
+    </div>
+    <div class="share">
+      <div class="bar"><i style="width:66%"></i><i style="width:34%"></i></div>
+      <div class="k"><span>Resto da casa</span><span>PC</span></div>
+    </div>
+    <p class="note">Valores ilustrativos de um PC gamer ligado muitas horas por dia.</p>
+  </div>
+</section>
+</div>
+
+<section class="app" id="app">
+  <div class="wrap">
+    <div class="head">
+      <h2>Ele mostra o gasto de hoje, do mês e o histórico.</h2>
+      <p>A potência estimada é lida enquanto você usa o computador, e o valor em reais é atualizado sozinho. Nada de planilha nem conta de cabeça.</p>
+    </div>
+
+    <div class="win" role="img" aria-label="Tela Visão geral do WattTrack: gasto estimado neste mês de R$ 98,40, potência estimada de 520 W e gráfico de consumo diário">
+      <div class="rail" aria-hidden="true">
+        <svg class="logo" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"/></svg>
+        <b class="on"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Visão geral</b>
+        <b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Histórico</b>
+        <b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 7h-9M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>Ajustes</b>
+      </div>
+      <div class="main" aria-hidden="true">
+        <div class="t"><div><h3>Visão geral</h3><p>O custo de energia do seu computador.</p></div><span>Dezembro de 2026</span></div>
+        <div class="cards">
+          <div class="c big">
+            <div class="lab">Gasto estimado neste mês</div>
+            <div class="num">R$ 98,40</div>
+            <div class="foot"><span>106,80 kWh registrados</span><span>Tarifa vigente: R$ 0,921319/kWh</span></div>
+          </div>
+          <div class="c pw">
+            <div class="lab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C6EF4E" stroke-width="2" stroke-linejoin="round"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"/></svg>Potência estimada agora</div>
+            <div class="num">~520 W</div>
+            <svg class="sp" viewBox="0 0 300 46" preserveAspectRatio="none"><polyline fill="none" stroke="#C6EF4E" stroke-width="2" vector-effect="non-scaling-stroke" points="0,40 40,40 42,16 60,18 80,14 100,17 120,15 130,15 132,30 142,30 144,16 170,14 190,17 210,13 230,16 250,14 270,17 290,12 300,14"/></svg>
+            <div class="foot"><span>Média no período: 438 W</span></div>
+          </div>
+        </div>
+        <div class="stats">
+          <div><small>Gasto hoje</small><div class="num">R$ 4,12</div></div>
+          <div><small>Mês anterior</small><div class="num">R$ 112,35</div></div>
+          <div><small>Projeção mensal</small><div class="num">R$ 104,80</div></div>
+          <div><small>Tempo monitorado</small><div class="num">8h 22min</div></div>
+        </div>
+        <div class="chart">
+          <div class="ct"><b>Consumo ao longo do mês</b><span>Custo em R$ por dia</span></div>
+          <div class="bars" id="bars"></div>
+        </div>
+      </div>
+    </div>
+    <p class="cap">Tela real do WattTrack, com valores ilustrativos. O app também tem tema claro.</p>
+  </div>
+</section>
+
+<div class="wrap">
+<section class="does">
+  <h2>Ele lê os sensores do PC e faz a conta com a sua tarifa.</h2>
+  <div class="ledger">
+    <div><h3>Em reais, não em watts</h3><p>Você vê quanto o computador já gastou hoje, quanto soma no mês e como foi cada mês anterior.</p></div>
+    <div><h3>A tarifa da sua distribuidora</h3><p><strong>Cliente Celesc (SC)?</strong> A tarifa é atualizada sozinha. Nos outros estados, informe o preço do kWh da sua conta em Ajustes → Energia.</p></div>
+    <div><h3>Ao lado do relógio</h3><p>Roda discreto na bandeja do Windows e acompanha o consumo enquanto você trabalha ou joga.</p></div>
+    <div><h3>Seus dados ficam no seu PC</h3><p>O histórico fica só no computador, sem conta e sem nuvem. A internet é usada apenas para buscar a tarifa oficial e ver se há versão nova.</p></div>
+  </div>
+  <p class="honest"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+  <span>O valor é uma estimativa feita a partir dos sensores e dos componentes do computador, não uma medição na tomada. Para chegar mais perto do real, ajuste os componentes em Ajustes → Hardware.</span></p>
+</section>
+</div>
+
+<section class="inst" id="instalar">
+  <div class="wrap">
+    <h2>Instalar leva menos de um minuto.</h2>
+    <ol class="steps">
+      <li><b>1</b><h3>Baixe e abra</h3><p>Abra o arquivo <code>WattTrack-Setup.exe</code>. Se o navegador disser que o arquivo não é baixado com frequência, escolha ⋯ → Manter.</p></li>
+      <li><b>2</b><h3>Passe pelo aviso do Windows</h3><p>Em “O Windows protegeu o computador”, clique em Mais informações e depois em Executar assim mesmo.</p></li>
+      <li><b>3</b><h3>Instale e confirme a tarifa</h3><p>Clique em Sim, mantenha as opções recomendadas e em Instalar. Na primeira abertura, confirme sua distribuidora.</p></li>
+    </ol>
+    <div class="ss">
+      <img src="smartscreen.png" alt="Aviso do Windows em dois passos: clique em Mais informações e depois em Executar assim mesmo" width="1360" height="650" loading="lazy">
+      <div>
+        <h3>Por que o Windows avisa?</h3>
+        <p>O aviso aparece para programas de desenvolvedores independentes que ainda não têm uma assinatura digital paga. Não significa que o arquivo tenha vírus. Confira se o nome é <code>WattTrack-Setup.exe</code> antes de continuar.</p>
+        <a class="btn" href="https://github.com/josueceleste1/watttrack-releases/releases/latest/download/WattTrack-Setup.exe">Baixar WattTrack-Setup.exe</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+<section class="faq" id="perguntas">
+  <h2>Antes de instalar.</h2>
+  <div class="qs">
+    <details><summary>É seguro?</summary><p>Seus dados ficam só no seu computador. O app consulta a internet apenas para buscar a tarifa oficial e verificar se há versão nova, sem enviar dados pessoais. Cada versão publicada traz o arquivo <code>SHA256</code> para conferir o download.</p></details>
+    <details><summary>O valor é exato?</summary><p>É uma estimativa baseada nos sensores e nos componentes do computador. Ajuste os valores em Ajustes → Hardware para chegar mais perto do real.</p></details>
+    <details><summary>Como atualizar?</summary><p>O WattTrack avisa quando existe uma versão nova. Baixe e instale por cima da atual: seu histórico e suas configurações são mantidos.</p></details>
+    <details><summary>Como desinstalar?</summary><p>Em Configurações do Windows → Aplicativos → Aplicativos instalados → WattTrack → Desinstalar. O histórico continua em <code>%LOCALAPPDATA%\WattTrack</code>, caso queira reinstalar depois.</p></details>
+  </div>
+</section>
+</div>
+
+<section class="end" id="suporte">
+  <div class="wrap">
+    <div>
+      <h2>Descubra quanto o seu PC custa.</h2>
+      <p>Encontrou um problema, um valor estranho ou tem uma sugestão? Fale com o suporte pelo próprio app, em Ajustes → Sobre → Fale com o suporte. Não consegue abrir o app? Use o <a class="u" href="https://docs.google.com/forms/d/e/1FAIpQLSezc-WxQQeUIYbAmu6GOp-hI3YZSsn9mEPTaebRDCK4FXiX5g/viewform">formulário de suporte</a>.</p>
+    </div>
+    <div class="side">
+      <a class="btn" href="https://github.com/josueceleste1/watttrack-releases/releases/latest/download/WattTrack-Setup.exe">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+        Baixar grátis para Windows</a>
+      <small>Windows 10 ou 11, 64 bits</small>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 WattTrack · Josué Celeste</span>
+    <span><a href="https://github.com/josueceleste1/watttrack-releases/releases">Todas as versões no GitHub</a></span>
+  </div>
+</footer>
+
+<script>
+{
+  const days=[2.9,3.4,0,3.1,4.6,5.2,3.8,3.0,3.3,0,3.6,4.9,5.6,4.1,3.2,2.8,3.5,4.0,5.8,6.1,3.7,4.12];
+  const max=Math.max(...days);
+  const el=document.getElementById('bars');
+  el.innerHTML=days.concat(Array(9).fill(null)).map(v=>v===null?'<i class="off" style="height:2px"></i>':v===0?'<i class="off" style="height:3px"></i>':`<i style="height:${(v/max*100).toFixed(1)}%"></i>`).join('');
+}
+</script>
+</body>
+</html>
